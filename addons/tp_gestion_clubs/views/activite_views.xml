@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+
+    <!-- Action -->
+    <record id="action_tp_activite" model="ir.actions.act_window">
+      <field name="name">Activités</field>
+      <field name="res_model">tp.activite</field>
+      <field name="view_mode">calendar,tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_tp_activite"
+              name="Activités"
+              parent="menu_tp_root"
+              action="action_tp_activite"
+              sequence="30"/>
+
+    <!-- Tree -->
+    <record id="view_tp_activite_tree" model="ir.ui.view">
+      <field name="name">tp.activite.tree</field>
+      <field name="model">tp.activite</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="club_id"/>
+          <field name="type_activite"/>
+          <field name="date_debut"/>
+          <field name="date_fin"/>
+          <field name="etat"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_tp_activite_form" model="ir.ui.view">
+      <field name="name">tp.activite.form</field>
+      <field name="model">tp.activite</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="club_id"/>
+              <field name="type_activite"/>
+              <field name="etat"/>
+            </group>
+            <group>
+              <field name="date_debut"/>
+              <field name="date_fin"/>
+              <field name="lieu"/>
+              <field name="responsable"/>
+            </group>
+            <group>
+              <field name="description"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- Calendar (wow) -->
+    <record id="view_tp_activite_calendar" model="ir.ui.view">
+      <field name="name">tp.activite.calendar</field>
+      <field name="model">tp.activite</field>
+      <field name="arch" type="xml">
+        <calendar string="Calendrier des activités"
+                  date_start="date_debut"
+                  date_stop="date_fin"
+                  color="club_id">
+          <field name="name"/>
+          <field name="club_id"/>
+          <field name="type_activite"/>
+          <field name="etat"/>
+        </calendar>
+      </field>
+    </record>
+
+  </data>
+</odoo>

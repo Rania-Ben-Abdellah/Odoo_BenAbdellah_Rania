@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tp_club,tp.club,model_tp_club,,1,1,1,1
+access_tp_etudiant,tp.etudiant,model_tp_etudiant,,1,1,1,1
+access_tp_activite,tp.activite,model_tp_activite,base.group_user,1,1,1,1
+access_tp_club_dashboard,access_tp_club_dashboard,tp_gestion_clubs.model_tp_club_dashboard,base.group_user,1,0,0,0

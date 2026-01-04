@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Action -->
+        <record id="action_tp_etudiant" model="ir.actions.act_window">
+            <field name="name">Etudiants</field>
+            <field name="res_model">tp.etudiant</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_tp_etudiant"
+                  name="Liste des étudiants"
+                  parent="menu_tp_root"
+                  action="action_tp_etudiant"
+                  sequence="20"/>
+
+        <!-- Vue liste -->
+        <record id="view_tp_etudiant_tree" model="ir.ui.view">
+            <field name="name">tp.etudiant.tree</field>
+            <field name="model">tp.etudiant</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="filiere"/>
+                    <field name="email"/>
+                    <field name="telephone"/>
+                    <field name="club_id"/>
+                    <field name="date_inscription"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue formulaire -->
+        <record id="view_tp_etudiant_form" model="ir.ui.view">
+            <field name="name">tp.etudiant.form</field>
+            <field name="model">tp.etudiant</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="filiere"/>
+                            <field name="club_id"/>
+                        </group>
+                        <group>
+                            <field name="email"/>
+                            <field name="telephone"/>
+                            <field name="date_inscription" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search -->
+        <record id="view_tp_etudiant_search" model="ir.ui.view">
+            <field name="name">tp.etudiant.search</field>
+            <field name="model">tp.etudiant</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="filiere"/>
+                    <field name="club_id"/>
+                    <separator/>
+                    <filter string="MIAGE" name="f_miage" domain="[('filiere','=','miage')]"/>
+                    <filter string="IIR" name="f_iir" domain="[('filiere','=','iir')]"/>
+                </search>
+            </field>
+        </record>
+
+    </data>
+</odoo>

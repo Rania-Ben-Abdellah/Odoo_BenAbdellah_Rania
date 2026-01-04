@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Action -->
+        <record id="action_tp_club" model="ir.actions.act_window">
+            <field name="name">Clubs Etudiants</field>
+            <field name="res_model">tp.club</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menu principal -->
+        <menuitem id="menu_tp_root" name="Clubs Etudiants" sequence="10"/>
+
+        <!-- Sous-menu -->
+        <menuitem id="menu_tp_club"
+                  name="Gestion des clubs"
+                  parent="menu_tp_root"
+                  action="action_tp_club"
+                  sequence="10"/>
+
+        <!-- Vue liste -->
+        <record id="view_tp_club_tree" model="ir.ui.view">
+            <field name="name">tp.club.tree</field>
+            <field name="model">tp.club</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="responsable"/>
+                    <field name="date_debut"/>
+                    <field name="statut"/>
+                    <field name="nb_etudiants"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue formulaire -->
+        <record id="view_tp_club_form" model="ir.ui.view">
+            <field name="name">tp.club.form</field>
+            <field name="model">tp.club</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+
+                        <group>
+                            <field name="name"/>
+                            <field name="responsable"/>
+                            <field name="date_debut"/>
+                            <field name="statut"/>
+                            <field name="nb_etudiants" readonly="1"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Description">
+                                <field name="description"/>
+                            </page>
+
+                            <page string="Étudiants">
+                                <field name="etudiant_ids" context="{'default_club_id': active_id}">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="filiere"/>
+                                        <field name="email"/>
+                                        <field name="telephone"/>
+                                        <field name="date_inscription" readonly="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Activités">
+                                <field name="activite_ids" context="{'default_club_id': active_id}">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="type_activite"/>
+                                        <field name="date_debut"/>
+                                        <field name="date_fin"/>
+                                        <field name="etat"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>
